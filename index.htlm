@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS TV</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:white;font-family:Arial,sans-serif;
+ background:#07101b;overflow:hidden;
+}
+#bg{
+ position:fixed;inset:0;width:100%;height:100%;
+ object-fit:cover;z-index:-2;
+}
+.shade{
+ position:fixed;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#050b16dd,#07101b55),
+ linear-gradient(0deg,#050b16aa,transparent);
+}
+main{padding:6vh 7vw}
+.brand{letter-spacing:9px;color:#9fc8e8;font-size:20px}
+h1{font-size:64px;font-weight:300;margin:12vh 0 8px}
+#clock{font-size:76px;font-weight:200}
+#date{font-size:20px;color:#c4d5e5;margin-top:8px}
+nav{display:flex;gap:16px;margin-top:12vh;flex-wrap:wrap}
+.tile{
+ border:1px solid #ffffff55;background:#ffffff18;
+ border-radius:12px;padding:22px 28px;
+ min-width:145px;text-align:center;font-size:17px;
+}
+.tile:focus,.tile:hover{
+ outline:2px solid #9fd8ff;background:#ffffff35
+}
+footer{position:absolute;bottom:4vh;color:#a9bfd1;font-size:13px}
+</style>
+</head>
+<body>
+<img id="bg" alt="">
+<div class="shade"></div>
+<main>
+ <div class="brand">N E X U S</div>
+ <h1>Welcome home.</h1>
+ <div id="clock">--:--</div>
+ <div id="date"></div>
+ <nav>
+  <div class="tile" tabindex="0" onclick="alert('Utilise la touche INPUT de la TV pour changer de source')">SOURCES</div>
+  <div class="tile" tabindex="0" onclick="changeBg()">WALLPAPER</div>
+  <div class="tile" tabindex="0" onclick="alert('NEXUS SYSTEM')">SYSTEM</div>
+ </nav>
+ <footer> NEXUS TV · PERSONAL INTERFACE</footer>
+</main>
+<script>
+var photos=[
+'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600',
+'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600',
+'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600',
+'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600',
+'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1600',
+'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600',
+'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600',
+'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600',
+'https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1600',
+'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1600'
+];
+function changeBg(){
+ var i=Math.floor(Math.random()*photos.length);
+ document.getElementById('bg').src=photos[i];
+}
+function updateClock(){
+ var d=new Date();
+ document.getElementById('clock').textContent=
+ d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ document.getElementById('date').textContent=
+ d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+changeBg();updateClock();setInterval(updateClock,1000);
+document.addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  var items=document.querySelectorAll('.tile');
+  var active=document.activeElement;
+  var i=Array.from(items).indexOf(active);
+  items[(i+1+items.length)%items.length].focus();
+ }
+});
+</script>
+</body>
+</html>
